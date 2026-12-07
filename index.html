@@ -192781,7 +192781,7 @@ const LEVELS=[
 ];
 const CATS=['Fonetică','Gramatică','Vocabular','Conversație','Literatură','Scriere'];
 const CICON={'Fonetică':'🗣️','Gramatică':'🧩','Vocabular':'🔤','Conversație':'💬','Literatură':'📖','Scriere':'✍️'};
-const LANGS={en:{n:'Engleză',t:'Engleză',f:'🇬🇧',loc:'en-GB',rdy:1},de:{n:'Germană',t:'Deutsch',f:'🇩🇪',loc:'de-DE',rdy:1},fr:{n:'Franceză',t:'Français',f:'🇫🇷',loc:'fr-FR',rdy:1},es:{n:'Spaniolă',t:'Español',f:'🇪🇸',loc:'es-ES',rdy:1},it:{n:'Italiană',t:'Italiano',f:'🇮🇹',loc:'it-IT',rdy:1},pt:{n:'Portugheză',t:'Português',f:'🇧🇷',loc:'pt-BR',rdy:1},zh:{n:'Chineză',t:'中文',f:'🇨🇳',loc:'zh-CN',rdy:1},tr:{n:'Turcă',t:'Türkçe',f:'🇹🇷',loc:'tr-TR',rdy:1}};
+const LANGS={en:{n:'Engleză',t:'Engleză',f:'🇬🇧',loc:'en-GB',rdy:1},de:{n:'Germană',t:'Deutsch',f:'🇩🇪',loc:'de-DE',rdy:1},fr:{n:'Franceză',t:'Français',f:'🇫🇷',loc:'fr-FR',rdy:1},es:{n:'Spaniolă',t:'Español',f:'🇪🇸',loc:'es-ES',rdy:1},it:{n:'Italiană',t:'Italiano',f:'🇮🇹',loc:'it-IT',rdy:1},pt:{n:'Portugheză',t:'Português',f:'🇧🇷',loc:'pt-BR',rdy:1},zh:{n:'Chineză',t:'中文',f:'🇨🇳',loc:'zh-CN',rdy:1},tr:{n:'Turcă',t:'Türkçe',f:'🇹🇷',loc:'tr-TR',rdy:1},ru:{n:'Rusă',t:'Русский',f:'🇷🇺',loc:'ru-RU',rdy:1}};
 const TL=window.__TLX||'en';
 const LT=LANGS[TL].t;
 function TLC(){return TL==='en'?(S.acc==='US'?'en-'+'US':'en-'+'GB'):LANGS[TL].loc}
@@ -192990,7 +192990,7 @@ function viewProgress(){
   CATS.forEach(function(c){const a=baseLessons().filter(function(l){return l.cat===c}),d=a.filter(function(l){return S.done[l.id]}).length;h+='<div class="row"><span>'+CICON[c]+' '+c+'</span><span class="mut">'+d+'/'+a.length+'</span></div><div class="bar"><i style="width:'+(a.length?d/a.length*100:0)+'%"></i></div>'});
   h+='</div><h3>Realizări</h3><div class="ach">';
   ACH.forEach(function(a){const g=S.ach[a.id];h+='<div class="a'+(g?' got':'')+'"><span class="ai">'+a.i+'</span><b>'+a.n+'</b>'+a.d+'</div>'});
-  h+='</div><h3>Setări</h3><div class="card"><div class="note" style="margin-top:0">'+syncLabel()+'</div><div class="mut" style="margin-bottom:8px">Accentul vocii engleze</div><div class="fl"><button class="fc'+(S.acc==='GB'?' on':'')+'" data-a="acc" data-v="GB">🇬🇧 Britanică</button><button class="fc'+(S.acc==='US'?' on':'')+'" data-a="acc" data-v="US">🇺🇸 Americană</button></div><button class="btn sm ghost" data-a="testvoice" style="margin-top:4px">🔊 Testează vocea</button> <button class="btn sm ghost" data-a="share" style="margin-top:4px">📤 Distribuie aplicația</button> <button class="btn sm ghost" data-a="exportapp" style="margin-top:4px">📦 Exportă aplicația (fișier, fără cont Claude)</button><br><button class="danger" data-a="reset">Șterge tot progresul</button></div></div>';
+  h+='</div><h3>Setări</h3><div class="card"><div class="note" style="margin-top:0">'+syncLabel()+'</div>'+(TL==='en'?('<div class="mut" style="margin-bottom:8px">Accentul vocii engleze</div><div class="fl"><button class="fc'+(S.acc==='GB'?' on':'')+'" data-a="acc" data-v="GB">🇬🇧 Britanică</button><button class="fc'+(S.acc==='US'?' on':'')+'" data-a="acc" data-v="US">🇺🇸 Americană</button></div>'):'')+'<button class="btn sm ghost" data-a="testvoice" style="margin-top:4px">🔊 Testează vocea</button> <button class="btn sm ghost" data-a="share" style="margin-top:4px">📤 Distribuie aplicația</button> <button class="btn sm ghost" data-a="exportapp" style="margin-top:4px">📦 Exportă aplicația (fișier, fără cont Claude)</button><br><button class="danger" data-a="reset">Șterge tot progresul</button></div></div>';
   return h;
 }
 
@@ -193452,7 +193452,7 @@ document.addEventListener('click',function(e){
     case 'acc':S.acc=el.dataset.v;save();render();say('Hello! This is how I sound.');break;
     case 'testvoice':say('Hello! Welcome to Engleză Marius. Let us learn English together.');break;
     case 'autonow':if(!autoBusy){toast('Se generează…');autoCheck(true).then(function(){if(!R&&tab==='home')render()});setTimeout(function(){if(!R&&tab==='home')render()},200)}break;
-    case 'share':{const u=(function(){try{return top.location.href}catch(x){return location.href}})();const t='Engleză Marius – învață engleza A1–C2';
+    case 'share':{const u=(function(){try{return top.location.href}catch(x){return location.href}})();const t=(TL==='en'?'Engleză':LANGS[TL].t)+' Marius – învață '+(TL==='en'?'engleza':LANGS[TL].n.toLowerCase())+' A1–C2';
       if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}
       else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Link copiat.')},function(){toast(u)})}else toast(u);break}
     case 'reset':if(confirm('Sigur ștergi tot progresul, realizările și lecțiile generate?')){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_gen')}catch(x){}S.gen.forEach(function(g){const i=LESSONS.findIndex(function(l){return l.id===g.id});if(i>=0)LESSONS.splice(i,1)});S=defState();S.rst=Date.now();S.ts=S.rst;saveLocal();lastPushed='';pushRemote();render();toast('Progresul a fost șters.')}break;
@@ -193563,7 +193563,7 @@ document.addEventListener('visibilitychange',async function(){
     const link=function(rel,href,type,sizes){const l=document.createElement('link');l.rel=rel;l.href=href;if(type)l.type=type;if(sizes)l.setAttribute('sizes',sizes);document.head.appendChild(l);return l};
     link('icon',url,'image/svg+xml');
     const manifest=function(icons){
-      const m={name:'Engleză Marius',short_name:'Engleză Marius',description:'Învață engleza gratuit, de la A1 la C2, cu interfață în română.',lang:'ro',start_url:location.href.split('#')[0],scope:location.href.split('#')[0].replace(/[^\/]*$/,''),display:'browser',orientation:'portrait',background_color:'#0f0f1a',theme_color:'#0f0f1a',icons:icons};
+      const m={name:(TL==='en'?'Engleză':LANGS[TL].t)+' Marius',short_name:(TL==='en'?'Engleză':LANGS[TL].t)+' Marius',description:'Învață '+(TL==='en'?'engleza':LANGS[TL].n.toLowerCase())+' gratuit, de la A1 la C2, cu interfață în română.',lang:'ro',start_url:location.href.split('#')[0],scope:location.href.split('#')[0].replace(/[^\/]*$/,''),display:'browser',orientation:'portrait',background_color:'#0f0f1a',theme_color:'#0f0f1a',icons:icons};
       try{link('manifest',URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})))}catch(e){}
     };
     const img=new Image();
@@ -199718,10 +199718,11 @@ const AVP=(function(){
     hint();quick();
   }
   function hint(){if(window.__tutHome&&window.__tutHome(msg))return;msg.innerHTML='<div class="hint">👋 Sunt Mara, profesoara ta. Apasă 🎤 și vorbește în română sau engleză, sau scrie. Spune-mi ce lecție, cuvânt sau frază vrei: o citim împreună cu textul afișat, te ascult, te corectez și răspund la întrebări. Exemple: „începem lecțiile de nivelul A1”, „citește lecția 5”, „exersează: I would like a coffee”.</div>'}
+  function PXW(){return ({de:'Schule',fr:'rue',es:'perro',it:'gnocchi',pt:'filho',zh:'你好',tr:'kız',ru:'школа'})[TL]||'through'}
   function quick(){
     const q=document.getElementById('avpq');if(!q)return;
     const L=(typeof curLevel==='function')?curLevel():'A1';
-    const items=[['🏠 Planul de azi','__home'],['🎓 Începe nivelul '+L,'începem lecțiile de nivelul '+L],['📚 Citește lecția','read'],['🎯 Exersăm pronunția','drill'],['🔤 Cum se pronunță „through”?','say through'],['💡 Sfaturi de învățare','sfaturi de învățare'],['✨ Lecție '+L,'creează-mi o lecție nouă nivel '+L],['🗣️ Pronunție /θ/','cum pronunț th'],['💬 Conversație liberă','Hello Mara! Let us have a conversation in English.'],['👋 Prezintă-te','prezintă-te pe scurt']];
+    const items=[['🏠 Planul de azi','__home'],['🎓 Începe nivelul '+L,'începem lecțiile de nivelul '+L],['📚 Citește lecția','read'],['🎯 Exersăm pronunția','drill'],['🔤 Cum se pronunță „'+PXW()+'”?','say '+PXW()],['💡 Sfaturi de învățare','sfaturi de învățare'],['✨ Lecție '+L,'creează-mi o lecție nouă nivel '+L],(TL==='en'?['🗣️ Pronunție /θ/','cum pronunț th']:['🔊 Ascultă o frază','repetă']),['💬 Conversație liberă',(({de:'Hallo Mara! Lass uns auf Deutsch sprechen.',fr:'Bonjour Mara ! Parlons en français.',es:'¡Hola Mara! Hablemos en español.',it:'Ciao Mara! Parliamo in italiano.',pt:'Olá Mara! Vamos conversar em português.',zh:'你好，Mara！我们用中文聊天吧。',tr:'Merhaba Mara! Türkçe konuşalım.',ru:'Привет, Мара! Давай поговорим по-русски.'})[TL])||'Hello Mara! Let us have a conversation in English.'],['👋 Prezintă-te','prezintă-te pe scurt']];
     q.innerHTML=items.map(function(x){return '<button data-a="avpq" data-t="'+esc(x[1])+'">'+esc(x[0])+'</button>'}).join('');
   }
   function open(){
@@ -199812,6 +199813,7 @@ const AVP=(function(){
   }
   /* ---- răspuns local pentru cuvinte ---- */
   function wordCard(w){
+    if(TL!=='en'){try{const lw=String(w).toLowerCase().replace(/^(der|die|das)\s+/,'');if(!(window.__DE_WORDS&&window.__DE_WORDS[lw]))return null;const ip=window.DEIPA.word(lw);const ro=(window.ROTR(w).t)||'';if(!ip)return null;return {w:w,ipa:ip,ro:ro}}catch(x){return null}}
     let e=null;try{e=phEntry(w.toLowerCase())}catch(x){}
     if(!e)return null;
     const ipa=(S.acc==='US'?e.us:e.uk)||e.uk;
@@ -200136,8 +200138,13 @@ const AVP=(function(){
       if(!/\s/.test(t)){if(sayWord(t))return true}
       else if(!/^(mi|ma|te|ce|cum|care)\b/.test(t)){sayPhrase(t);return true}
     }
+    if(TL!=='en'&&(m=String(text).trim().match(/^(?:say|spune|zi|pronunță|pronunta|cum se pronunță|cum se pronunta|cum pronunț|citește-mi|citeste-mi|citește|citeste)\s+(?:cuvântul\s+|cuvantul\s+|fraza\s+|propoziția\s+)?["„”']?([\p{L}' ,.!?\-]{2,160}?)["„”']?\??$/iu))&&m[1]&&!/^(lecți|lecti)/i.test(m[1].trim())){
+      const t=m[1].trim();
+      if(!/\s/.test(t)){if(sayWord(t))return true}
+      else if(!/^(mi|mă|ma|te|ce|cum|care)\s/i.test(t)){sayPhrase(t);return true}
+    }
     /* 5) greșeli de engleză scrise/vorbite */
-    if(looksEnglish(low)&&!(typeof claudeOn==='function'&&claudeOn())){grammarLocal(text);return true}
+    if(TL==='en'&&looksEnglish(low)&&!(typeof claudeOn==='function'&&claudeOn())){grammarLocal(text);return true}
     return false;
   }
   /* ---- conversație ---- */
@@ -201283,7 +201290,7 @@ window.QG=(function(){
       if(l.gen||l.lvl!==L)return;
       l.words.forEach(function(w){
         const en=(w.en||'').trim();
-        if(en&&w.ro&&/^[A-Za-z]{3,14}$/.test(en)&&w.ro.length<45)P.words.push({en:en,ro:w.ro,ipa:w.ipa||'',cat:l.cat});
+        if(en&&w.ro&&(TL==='en'?/^[A-Za-z]{3,14}$/:/^[\p{L}][\p{L} ]{1,22}$/u).test(en)&&w.ro.length<45)P.words.push({en:en,ro:w.ro,ipa:w.ipa||'',cat:l.cat});
       });
       l.sents.forEach(function(s){if(s[0]&&s[1])P.sents.push({en:s[0],ro:s[1],cat:l.cat})});
       l.quiz.forEach(function(q){
@@ -203024,6 +203031,17 @@ const SOUNDS=[
  {s:'/ʃ/ și /tʃ/',n:'she – chair',w:'she chair cheese shop watch fish'.split(' ')},
  {s:'/eɪ/',n:'day, name',w:'day name make late great station'.split(' ')}
 ];
+if(TL!=='en'){(function(){
+  const PS={de:['ç','x','ʃ','ŋ','ʁ','t͡s','øː','yː','ɔɪ̯','aɪ̯','ʃt','ʃp'],fr:['ʁ','ɛ̃','ɑ̃','ɔ̃','ø','y','ʒ','ʃ','ɥ','œ'],es:['θ','x','ɲ','ʎ','ɾ','β','ð','ɣ','tʃ'],it:['ʎ','ɲ','ʃ','ts','dz','tʃ','dʒ','ɛ','ɔ'],pt:['ɐ̃','ã','õ','ʎ','ɲ','ʃ','ʒ','ɾ','ʁ','ɛ','ɔ'],tr:['ɯ','ø','y','ʃ','tʃ','dʒ','ɟ','ɫ','ɾ'],ru:['ɨ','ɕː','ʐ','ʂ','ts','tɕ','x','ʲ','ə','ɐ','ɫ','r'],zh:['ɕ','tɕ','tɕʰ','ʂ','ʈʂ','ʈʂʰ','ts','tsʰ','pʰ','tʰ','kʰ','x','ɥ','ɤ','ɻ']};
+  const NM={'ç':'ich – ach','x':'ach','ʃ':'sch','ŋ':'-ng','ʁ':'r','t͡s':'z – ts','øː':'ö','yː':'ü','ɔɪ̯':'eu / äu','aɪ̯':'ei','ʃt':'st-','ʃp':'sp-'};
+  const out=[];
+  (PS[TL]||[]).forEach(function(s){
+    const ws=[],seen={};
+    LESSONS.forEach(function(l){(l.words||[]).forEach(function(w){const m=String(w.ipa||'').match(/\/([^\/]+)\/\s*$/);const i=m?m[1].replace(/[ˈˌ.]/g,''):'';const k=w.en.replace(/^(der|die|das)\s+/,'');if(i&&i.indexOf(s)>=0&&!/\s/.test(k)&&k.length<=12&&!seen[k]&&ws.length<40){seen[k]=1;ws.push(k)}})});
+    if(ws.length>=6){const a=[];while(a.length<6){const x=ws.splice(Math.floor(Math.random()*ws.length),1)[0];a.push(x)}out.push({s:'/'+s+'/',n:(TL==='de'&&NM[s])||'sunetul /'+s+'/',w:a})}
+  });
+  if(out.length){SOUNDS.length=0;out.forEach(function(x){SOUNDS.push(x)})}
+})()}
 let REC=null;
 window.__tutRec=function(en,sc){if(!REC)return;const r=REC[en]||(REC[en]={best:0,n:0});r.best=Math.max(r.best,sc);r.n++};
 const ro1=function(w){try{const r=ROTR(w).t||'';return String(r).split(/[;,\/]/)[0].trim()}catch(e){return ''}};
@@ -203065,7 +203083,7 @@ window.__tutHome=function(msg){
      +card('sound','🎯','Sunetul zilei',sound.s+' · '+sound.n,'')
      +card('scene','🎭','Joc de rol','Aeroport, hotel, interviu…','')
      +card('read','📖','Citește lecția','Mara citește, tu urmărești','')
-     +card('talk','💬','Conversație','În engleză, cu corectare','')
+     +card('talk','💬','Conversație','În '+LANGS[TL].n.toLowerCase()+', cu corectare','')
      +'</div>'
      +'<button class="th-card row" data-tut="export" style="width:100%;margin-top:8px"><span class="ic">📤</span><b>Exportă în PDF / Word / Excel</b></button>'
      +'<div class="th-sum"><b>Ce ai făcut azi</b><br>🆕 '+l.words+' cuvinte · 🔁 '+l.fixed+' greșeli îndreptate · 🎭 '+l.scenes+' jocuri de rol · ⭐ '+l.xp+' XP</div>'
@@ -204038,7 +204056,7 @@ new MutationObserver(function(){inj()}).observe(document.body,{childList:true,su
 /* ===== n15: tab-ul Chat pentru limbile non-engleze ===== */
 (function(){
 if(TL==='en')return;
-const ST={de:['Hallo','Wie heißt du?','Wie geht es dir?','Danke','Tschüss'],fr:['Bonjour','Comment tu t\'appelles ?','Comment ça va ?','Merci','Au revoir'],es:['Hola','¿Cómo te llamas?','¿Cómo estás?','Gracias','Adiós'],it:['Ciao','Come ti chiami?','Come stai?','Grazie','Arrivederci'],pt:['Olá','Como você se chama?','Tudo bem?','Obrigado','Tchau'],zh:['你好','你叫什么名字？','你好吗？','谢谢','再见'],tr:['Merhaba','Adın ne?','Nasılsın?','Teşekkürler','Hoşça kal']}[TL]||[];
+const ST={de:['Hallo','Wie heißt du?','Wie geht es dir?','Danke','Tschüss'],fr:['Bonjour','Comment tu t\'appelles ?','Comment ça va ?','Merci','Au revoir'],es:['Hola','¿Cómo te llamas?','¿Cómo estás?','Gracias','Adiós'],it:['Ciao','Come ti chiami?','Come stai?','Grazie','Arrivederci'],pt:['Olá','Como você se chama?','Tudo bem?','Obrigado','Tchau'],zh:['你好','你叫什么名字？','你好吗？','谢谢','再见'],tr:['Merhaba','Adın ne?','Nasılsın?','Teşekkürler','Hoşça kal'],ru:['Привет','Как тебя зовут?','Как дела?','Спасибо','До свидания']}[TL]||[];
 function fix(){
   const q=document.getElementById('qc');if(!q||q.dataset.ml)return;q.dataset.ml='1';
   q.innerHTML=[['📘 Lecție nouă','generează o lecție nouă'],['🧩 Gramatică','explică gramatica'],['🗣️ Pronunție','sfaturi de pronunție'],['🎬 Video','recomandă un video'],['🧠 Sfaturi','sfaturi de învățare'],['📈 Progresul meu','progresul meu']].map(function(a){return '<button data-a="qc" data-t="'+a[1]+'">'+a[0]+'</button>'}).join('')+ST.map(function(t){return '<button data-mlq="'+t.replace(/"/g,'&quot;')+'">'+t+'</button>'}).join('');
@@ -204302,7 +204320,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.
 })();
 /* ===== n19: lecțiile generate rămân în limba lor; sincronizare separată pe limbă ===== */
 (function(){
-const NAMES={'germană':'de','franceză':'fr','spaniolă':'es','italiană':'it','portugheză':'pt','chineză':'zh','turcă':'tr'};
+const NAMES={'germană':'de','franceză':'fr','spaniolă':'es','italiană':'it','portugheză':'pt','chineză':'zh','turcă':'tr','rusă':'ru','rusa':'ru','rusă':'ru'};
 const ENW=/\b(the|and|that|with|because|this|was|you|are|his|her|they)\b/i;
 function looksEn(l){let n=0;(l.sents||[]).forEach(function(s){if(s&&typeof s[0]==='string'&&ENW.test(s[0]))n++});return n>=3}
 function ltl(l){
@@ -204382,5 +204400,317 @@ function addChip(){
 setInterval(addChip,700);addChip();
 })();
 </script>
+<script>
+/* ===== n21: module în limba învățată (nu în engleză): antrenamente, chat, video-uri, setări ===== */
+(function(){
+if(typeof TL==='undefined'||TL==='en')return;
+const LNm=(function(){try{return LANGS[TL].n.toLowerCase()}catch(e){return 'limba țintă'}})();
+const IN=' în '+LNm;
+function yt(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
+/* ---------- 1) video-uri recomandate ---------- */
+const VID={
+ de:[['📺','DW Learn German · Nicos Weg','Curs video complet A1–B1',yt('DW Learn German Nicos Weg')],['🎓','Deutsche Welle – Deutsch lernen','Lecții, audio și exerciții A1–C1','https://learngerman.dw.com/'],['🚶','Easy German','Germana vorbită pe stradă, cu subtitrări',yt('Easy German street interviews')],['🗞️','Nachrichten, langsam gesprochen','Știri citite rar, B1–C1',yt('Langsam gesprochene Nachrichten DW')],['🏛️','Goethe-Institut','Materiale și examene A1–C2','https://www.goethe.de/'],['▶️','YouTube: germană pentru începători','Cursuri video A1–A2',yt('Deutsch lernen A1 Anfänger')],['🗣️','YouTube: pronunție germană','ch, ü, ö, r, accent',yt('deutsche Aussprache lernen ch ü ö r')]],
+ fr:[['📺','TV5MONDE – Apprendre le français','Exerciții și video A1–C1','https://apprendre.tv5monde.com/'],['🎙️','RFI Savoirs','Știri și audio explicate','https://savoirs.rfi.fr/'],['🚶','Français avec Pierre','Lecții video clare',yt('Français avec Pierre')],['🧠','InnerFrench','Podcast și video B1–C1',yt('InnerFrench Hugo')],['▶️','YouTube: franceză pentru începători','Cursuri video A1–A2',yt('apprendre le français débutant A1')],['🗣️','YouTube: pronunție franceză','Vocale nazale, r, liaison',yt('prononciation française voyelles nasales r')]],
+ es:[['🏛️','Instituto Cervantes','Cultură, limbă și examene DELE','https://www.cervantes.es/'],['🌴','Dreaming Spanish','Spaniolă pe înțelesul tuturor',yt('Dreaming Spanish')],['🚶','Easy Spanish','Interviuri pe stradă, cu subtitrări',yt('Easy Spanish street interviews')],['▶️','YouTube: spaniolă pentru începători','Cursuri video A1–A2',yt('aprender español principiantes A1')],['🗣️','YouTube: pronunție spaniolă','r, rr, j, ll, ñ',yt('pronunciación española r rr j ll')]],
+ it:[['🏛️','Società Dante Alighieri','Limbă și cultură italiană','https://ladante.it/'],['🚶','Easy Italian','Interviuri pe stradă, cu subtitrări',yt('Easy Italian street interviews')],['🧠','Italiano Automatico','Italiană înțeleasă natural',yt('Italiano Automatico')],['▶️','YouTube: italiană pentru începători','Cursuri video A1–A2',yt('imparare italiano principianti A1')],['🗣️','YouTube: pronunție italiană','gli, gn, consoane duble',yt('pronuncia italiana gli gn doppie')]],
+ pt:[['🏛️','Camões, I.P.','Limbă și cultură portugheză','https://www.instituto-camoes.pt/'],['🚶','Easy Portuguese','Interviuri pe stradă, cu subtitrări',yt('Easy Portuguese street interviews')],['🧠','Portuguese with Leo','Lecții video',yt('Portuguese with Leo')],['▶️','YouTube: portugheză pentru începători','Cursuri video A1–A2',yt('aprender português iniciantes A1')],['🗣️','YouTube: pronunție portugheză','Vocale nazale, lh, nh, r',yt('pronúncia portuguesa vogais nasais lh nh')]],
+ zh:[['🎧','ChinesePod','Lecții audio pe niveluri','https://chinesepod.com/'],['🚶','Mandarin Corner','Chineză reală, cu pinyin',yt('Mandarin Corner')],['▶️','YouTube: chineză pentru începători','Cursuri video A1–A2',yt('learn Mandarin Chinese beginner HSK 1')],['🗣️','YouTube: tonuri și pinyin','Cele 4 tonuri, inițiale, finale',yt('Mandarin tones pinyin pronunciation')],['✍️','YouTube: caractere chinezești','Ordinea tracelor, radicali',yt('Chinese characters stroke order radicals')]],
+ ru:[['🏛️','Русский мир · Институт Пушкина','Limbă și cultură rusă','https://pushkin.institute/'],['🚶','Easy Russian','Interviuri pe stradă, cu subtitrări',yt('Easy Russian street interviews')],['▶️','YouTube: rusă pentru începători','Cursuri video A1–A2',yt('русский язык для начинающих A1')],['🗣️','YouTube: pronunție rusă','ы, щ, reducerea vocalelor, accentul',yt('Russian pronunciation stress vowel reduction')],['🔤','YouTube: alfabetul chirilic','Citește rusa în 30 de minute',yt('Russian alphabet Cyrillic reading')]],
+ tr:[['🏛️','Yunus Emre Enstitüsü','Limbă și cultură turcă','https://yee.org.tr/'],['▶️','YouTube: turcă pentru începători','Cursuri video A1–A2',yt('Türkçe öğren başlangıç A1')],['🚶','Easy Turkish','Interviuri pe stradă, cu subtitrări',yt('Easy Turkish street interviews')],['🗣️','YouTube: pronunție turcă','ı, ö, ü, ğ, armonia vocalică',yt('Turkish pronunciation ı ö ü ğ vowel harmony')]]
+};
+(function(){
+  const L=VID[TL];if(!L||typeof VIDS==='undefined')return;
+  VIDS.length=0;L.forEach(function(r){VIDS.push({i:r[0],t:r[1],s:r[2],u:r[3]})});
+})();
+try{videosFor=function(lvl){
+  const L=VID[TL]||[];const out=L.slice(0,2).map(function(r){return {t:r[1],u:r[3]}});
+  out.push({t:'YouTube · '+LNm+' '+lvl,u:yt(LNm+' lecții '+lvl+' '+(TL==='de'?'Deutsch lernen '+lvl:''))});
+  return out;
+}}catch(e){}
+/* ---------- 2) setări: testarea vocii în limba învățată ---------- */
+const TV={de:'Hallo! Willkommen bei Deutsch Marius. Lass uns zusammen Deutsch lernen.',fr:'Bonjour ! Bienvenue dans Français Marius. Apprenons le français ensemble.',es:'¡Hola! Bienvenido a Español Marius. Aprendamos español juntos.',it:'Ciao! Benvenuto in Italiano Marius. Impariamo l\'italiano insieme.',pt:'Olá! Bem-vindo ao Português Marius. Vamos aprender português juntos.',zh:'你好！欢迎来到中文 Marius。我们一起学习中文吧。',tr:'Merhaba! Marius Türkçe\'ye hoş geldiniz. Birlikte Türkçe öğrenelim.',ru:'Привет! Добро пожаловать в Русский Marius. Давайте учить русский вместе.'};
+document.addEventListener('click',function(e){
+  const b=e.target.closest&&e.target.closest('[data-a="testvoice"]');if(!b)return;
+  e.stopPropagation();e.preventDefault();try{say(TV[TL]||TV.de)}catch(x){}
+},true);
+/* ---------- 3) antrenamente: întrebări în limba învățată ---------- */
+if(typeof QG==='undefined')return;
+const pick=QG.pick,mc=QG.mc,near=QG.near,r1=QG.r1,toks=QG.toks;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function uq(a){const s={},o=[];a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x)}});return o}
+function ipaOf(w){const m=String(w.ipa||'').match(/\/([^\/]+)\/\s*$/);return m?m[1].trim():String(w.ipa||'').trim()}
+function plain(i){return i.replace(/[ˈˌ.]/g,'')}
+/* vocabular */
+QG.register('vocab',function(L){
+  const P=near(L,'words',8);if(P.length<5)return null;
+  const w=pick(P);const fw=Math.random()<.6;
+  if(fw){
+    const ds=shuf(P.filter(function(x){return r1(x.ro)!==r1(w.ro)})).slice(0,3).map(function(x){return r1(x.ro)});
+    return mc('vocab','Vocabular','Ce înseamnă „'+w.en+'”?',[r1(w.ro)].concat(ds),r1(w.ro),{say:w.en,expl:w.en+' '+(w.ipa||'')+' = '+w.ro,miss:w});
+  }
+  const ds=shuf(P.filter(function(x){return x.en!==w.en})).slice(0,3).map(function(x){return x.en});
+  return mc('vocab','Vocabular','Cum se spune'+IN+' „'+r1(w.ro)+'”?',[w.en].concat(ds),w.en,{sayAfter:w.en,expl:w.en+' '+(w.ipa||'')+' = '+w.ro,miss:w});
+});
+/* scriere */
+if(TL!=='zh')QG.register('spell_type',function(L){
+  const P=near(L,'words',10).filter(function(w){return w.en.length>=4&&w.en.length<=11&&!/\s/.test(w.en)});
+  if(!P.length)return null;const w=pick(P);
+  return {type:'type',skill:'write',label:'Scrie cuvântul',prompt:'Ascultă și scrie cuvântul'+IN+' (înseamnă „'+r1(w.ro)+'”).',say:w.en,showHear:true,ans:[w.en.toLowerCase()],a:w.en,expl:w.en+' '+(w.ipa||'')+' = '+w.ro,miss:w};
+});
+const SUB={
+ de:[['ie','ei'],['ei','ie'],['ä','e'],['e','ä'],['ö','o'],['ü','u'],['u','ü'],['ß','ss'],['ss','ß'],['sch','sh'],['ch','sch'],['z','tz'],['tz','z'],['v','f'],['f','v'],['ck','k'],['k','ck'],['dt','t'],['t','dt'],['ah','a'],['a','ah'],['aa','a'],['ee','e'],['eh','e'],['eu','äu'],['äu','eu'],['pf','f'],['qu','kw'],['ig','ich'],['b','p'],['d','t'],['g','k'],['oh','o'],['uh','u']],
+ fr:[['é','e'],['è','e'],['ê','e'],['ç','c'],['ou','u'],['eau','o'],['ai','e'],['qu','k'],['ph','f'],['ss','s'],['tt','t'],['ll','l'],['au','o'],['ez','er']],
+ es:[['b','v'],['v','b'],['ll','y'],['h',''],['c','s'],['z','s'],['qu','k'],['g','j'],['j','g'],['ñ','n'],['rr','r'],['ci','si'],['ge','je']],
+ it:[['gn','n'],['gl','l'],['cc','c'],['zz','z'],['ch','c'],['sc','s'],['ss','s'],['tt','t'],['gh','g'],['qu','cu'],['ci','chi']],
+ pt:[['ão','ao'],['ç','c'],['lh','l'],['nh','n'],['ss','s'],['x','ch'],['z','s'],['ã','a'],['õ','o'],['qu','k']],
+ tr:[['ı','i'],['i','ı'],['ö','o'],['ü','u'],['ş','s'],['ç','c'],['ğ','g'],['k','g'],['t','d'],['b','p']],
+ ru:[['ы','и'],['и','ы'],['щ','ш'],['ш','щ'],['ж','з'],['ч','ц'],['ц','ч'],['ь',''],['е','э'],['ё','е']],
+ zh:[]
+};
+function misspell2(w){
+  const L=w.toLowerCase(),c=[],subs=SUB[TL]||[];
+  subs.forEach(function(p){let i=L.indexOf(p[0]);while(i>=0){c.push(L.slice(0,i)+p[1]+L.slice(i+p[0].length));i=L.indexOf(p[0],i+1)}});
+  for(let i=1;i<L.length-1;i++){c.push(L.slice(0,i)+L[i+1]+L[i]+L.slice(i+2));c.push(L.slice(0,i)+L.slice(i+1))}
+  for(let i=1;i<L.length;i++)if(/[bcdfglmnprst]/.test(L[i])&&L[i]!==L[i-1])c.push(L.slice(0,i+1)+L[i]+L.slice(i+1));
+  const out=[],seen={};seen[L]=1;
+  shuf(uq(c)).forEach(function(x){if(out.length>=3||seen[x]||x.length<2||QG.lev(x,L)>2)return;seen[x]=1;out.push(x)});
+  return out;
+}
+QG.register('spell_pick',function(L){
+  const P=near(L,'words',10).filter(function(w){return w.en.length>=(TL==='zh'?3:4)&&w.en.length<=14&&!/[\-']/.test(w.en)});
+  for(let t=0;t<30;t++){
+    const w=pick(P);let base=w.en,art='';
+    const m=base.match(/^(der|die|das|el|la|los|las|le|les|il|lo|gli|o|a|os|as)\s+(.+)$/i);
+    if(TL==='de'&&m){art=m[1]+' ';base=m[2]}
+    if(base.length<(TL==='zh'?3:4)||/\s/.test(base))continue;
+    const ms=misspell2(base);if(ms.length<3)continue;
+    const cor=w.en;const opts=[cor].concat(ms.map(function(x){return art+x}));
+    return mc('write','Cum se scrie?','Ascultă cuvântul (înseamnă „'+r1(w.ro)+'”) și alege scrierea corectă.',opts,cor,{say:w.en,showHear:true,expl:w.en+' '+(w.ipa||'')+' = '+w.ro,miss:w});
+  }
+  return null;
+});
+/* gramatică: completări cu cuvinte funcționale din limba învățată */
+const FW={
+ de:[['der','die','das','den','dem','des'],['ein','eine','einen','einem','einer'],['ich','du','er','sie','es','wir','ihr'],['mich','dich','ihn','uns','euch'],['mir','dir','ihm','ihr','uns','euch'],['mein','dein','sein','ihr','unser','euer'],['bin','bist','ist','sind','seid'],['habe','hast','hat','haben','habt'],['in','an','auf','mit','von','zu','bei','nach','aus','für','über','unter'],['am','im','zum','zur','vom','beim','ins','ans'],['und','oder','aber','denn','weil','dass'],['nicht','kein','keine','nie'],['kann','muss','will','soll','darf','mag','möchte'],['was','wer','wo','wann','wie','warum','woher','wohin']],
+ fr:[['le','la','les','un','une','des','du'],['je','tu','il','elle','nous','vous','ils','elles'],['suis','es','est','sommes','êtes','sont'],['ai','as','a','avons','avez','ont'],['à','de','dans','sur','avec','pour','par','en','chez'],['mon','ma','mes','ton','ta','tes','son','sa','ses'],['qui','que','où','quand','comment','pourquoi'],['et','ou','mais','donc','car']],
+ es:[['el','la','los','las','un','una'],['yo','tú','él','ella','nosotros','ellos'],['soy','eres','es','somos','son'],['estoy','estás','está','estamos','están'],['tengo','tienes','tiene','tenemos','tienen'],['a','de','en','con','por','para','sin','sobre'],['mi','tu','su','nuestro','mis','tus','sus'],['qué','quién','dónde','cuándo','cómo','por qué'],['y','o','pero','porque']],
+ it:[['il','lo','la','i','gli','le','un','una'],['io','tu','lui','lei','noi','voi','loro'],['sono','sei','è','siamo','siete'],['ho','hai','ha','abbiamo','avete','hanno'],['a','di','da','in','con','su','per','tra'],['mio','tuo','suo','nostro','vostro'],['che','chi','dove','quando','come','perché'],['e','o','ma','però']],
+ pt:[['o','a','os','as','um','uma'],['eu','tu','ele','ela','nós','eles'],['sou','és','é','somos','são'],['estou','estás','está','estamos','estão'],['tenho','tens','tem','temos','têm'],['de','em','com','por','para','sem','sobre'],['meu','teu','seu','nosso','minha'],['que','quem','onde','quando','como','porquê'],['e','ou','mas','porque']],
+ tr:[],zh:[],ru:[['я','ты','он','она','мы','они','вы'],['в','на','с','из','к','по','о','у','за','для','без'],['мой','твой','его','её','наш','ваш'],['что','кто','где','когда','как','почему'],['и','а','но','или','потому']]
+};
+const GR=FW[TL]||[];
+function grpOf(w){const k=w.toLowerCase();for(let i=0;i<GR.length;i++)if(GR[i].indexOf(k)>=0)return GR[i];return null}
+QG.register('gram_cloze',function(L){
+  if(!GR.length)return null;
+  const S2=near(L,'sents',10).filter(function(s){const n=toks(s.en).length;return n>=4&&n<=13});
+  for(let t=0;t<50;t++){
+    const s=pick(S2);const tk=toks(s.en);const cand=[];
+    tk.forEach(function(w,i){const c=w.replace(/[^\p{L}']/gu,'');if(c&&grpOf(c))cand.push(i)});
+    if(!cand.length)continue;
+    const i=pick(cand);const raw=tk[i];const core=raw.replace(/[^\p{L}']/gu,'');const g=grpOf(core);
+    const up=/^\p{Lu}/u.test(core);
+    const cor=core;
+    const ds=shuf(g.filter(function(x){return x.toLowerCase()!==core.toLowerCase()})).slice(0,3).map(function(x){return up?x.charAt(0).toUpperCase()+x.slice(1):x});
+    if(ds.length<3)continue;
+    const lead=raw.match(/^[^\p{L}']*/u)[0],trail=raw.slice(lead.length+core.length);
+    const t2=tk.slice();t2[i]=lead+'_____'+trail;
+    const q=mc('gram','Completează propoziția',t2.join(' '),[cor].concat(ds),cor,{expl:s.en+' · '+s.ro,sayAfter:s.en});
+    if(q&&q.opts.length>=3)return q;
+  }
+  return null;
+});
+/* pronunție: sunete din cuvintele limbii învățate */
+const PREF={
+ de:['ç','x','ʃ','ŋ','ʁ','t͡s','p͡f','øː','yː','œ','ʏ','ɔɪ̯','aɪ̯','aʊ̯','ɐ','ʔ','ɛː','z','ts','pf'],
+ fr:['ʁ','ɛ̃','ɑ̃','ɔ̃','ø','y','ʒ','ʃ','ɥ','œ','ɲ'],
+ es:['θ','x','ɲ','ʎ','ɾ','r','β','ð','ɣ','tʃ'],
+ it:['ʎ','ɲ','ʃ','ts','dz','tʃ','dʒ','ɛ','ɔ'],
+ pt:['ɐ̃','ã','õ','ʎ','ɲ','ʃ','ʒ','ɾ','ʁ','ɛ','ɔ','ɐ'],
+ tr:['ɯ','ø','y','ʃ','tʃ','dʒ','ɟ','c','ɫ','ɾ'],
+ ru:['ɨ','ɕː','ʐ','ʂ','ts','tɕ','x','ə','ɐ','ɫ','r'],
+ zh:['ɕ','tɕ','tɕʰ','ʂ','ʈʂ','ʈʂʰ','ts','tsʰ','pʰ','tʰ','kʰ','x','ɥ','ɤ','ɻ','y']
+};
+function ipaNorm(s){return plain(ipaOf({ipa:s})).replace(/\s+/g,' ')}
+QG.register('pron_sound2',function(L){
+  const P=near(L,'words',20).concat(near('A2','words',20)).filter(function(w){return w.ipa&&!/\s/.test(w.en.replace(/^(der|die|das|el|la|los|las|le|les|il|lo|gli|o|a|os|as)\s+/i,''))});
+  if(P.length<12)return null;
+  const info=P.map(function(w){return {w:w,i:ipaNorm(w.ipa)}});
+  let syms=shuf((PREF[TL]||[]).slice());
+  if(!syms.length){const set={};info.forEach(function(x){(x.i.match(/[^\sː̯̃ˈˌ.]/g)||[]).forEach(function(c){if(/[^a-z]/.test(c))set[c]=1})});syms=shuf(Object.keys(set))}
+  for(let k=0;k<syms.length;k++){
+    const s=syms[k];
+    const has=info.filter(function(x){return x.i.indexOf(s)>=0}),not=info.filter(function(x){return x.i.indexOf(s)<0});
+    if(!has.length||not.length<6)continue;
+    const w=pick(has),ds=shuf(not).slice(0,3);
+    return mc('pron','Sunete','Care cuvânt conține sunetul /'+s+'/?',[w.w.en].concat(ds.map(function(x){return x.w.en})),w.w.en,{say:w.w.en,expl:[w].concat(ds).map(function(x){return x.w.en+' /'+x.i+'/'}).join(' · ')});
+  }
+  return null;
+});
+const PAIRS={de:[
+ ['Beet','/beːt/','strat de grădină','Bett','/bɛt/','pat','vocală lungă /eː/ față de scurtă /ɛ/'],
+ ['Miete','/ˈmiːtə/','chirie','Mitte','/ˈmɪtə/','mijloc','/iː/ lung față de /ɪ/ scurt'],
+ ['Ofen','/ˈoːfn̩/','cuptor','offen','/ˈɔfn̩/','deschis','/oː/ lung față de /ɔ/ scurt'],
+ ['Höhle','/ˈhøːlə/','peșteră','Hölle','/ˈhœlə/','iad','/øː/ lung față de /œ/ scurt'],
+ ['Hüte','/ˈhyːtə/','pălării','Hütte','/ˈhʏtə/','colibă','/yː/ lung față de /ʏ/ scurt'],
+ ['Kamm','/kam/','pieptene','kam','/kaːm/','venea','/a/ scurt față de /aː/ lung'],
+ ['fühlen','/ˈfyːlən/','a simți','füllen','/ˈfʏlən/','a umple','/yː/ față de /ʏ/'],
+ ['Stiel','/ʃtiːl/','cozi, mâner','still','/ʃtɪl/','liniștit','/iː/ față de /ɪ/'],
+ ['Schiff','/ʃɪf/','navă','schief','/ʃiːf/','strâmb','/ɪ/ față de /iː/'],
+ ['Kirche','/ˈkɪʁçə/','biserică','Kirsche','/ˈkɪʁʃə/','cireașă','/ç/ față de /ʃ/'],
+ ['Tisch','/tɪʃ/','masă','Fisch','/fɪʃ/','pește','/t/ față de /f/'],
+ ['Zahl','/t͡saːl/','număr','Saal','/zaːl/','sală','/t͡s/ față de /z/'],
+ ['wir','/viːɐ̯/','noi','vier','/fiːɐ̯/','patru','/v/ față de /f/'],
+ ['Kuh','/kuː/','vacă','Schuh','/ʃuː/','pantof','/k/ față de /ʃ/'],
+ ['backen','/ˈbakn̩/','a coace','packen','/ˈpakn̩/','a împacheta','/b/ față de /p/'],
+ ['Tür','/tyːɐ̯/','ușă','Tor','/toːɐ̯/','poartă','/yː/ față de /oː/'],
+ ['Lust','/lʊst/','poftă','List','/lɪst/','viclenie','/ʊ/ față de /ɪ/'],
+ ['schön','/ʃøːn/','frumos','schon','/ʃoːn/','deja','/øː/ față de /oː/'],
+ ['Bären','/ˈbɛːʁən/','urși','Beeren','/ˈbeːʁən/','fructe de pădure','/ɛː/ față de /eː/'],
+ ['lesen','/ˈleːzn̩/','a citi','lösen','/ˈløːzn̩/','a rezolva','/eː/ față de /øː/']
+]};
+QG.register('pron_minpair2',function(){
+  const L=PAIRS[TL];if(!L)return null;
+  const r=pick(L);const first=Math.random()<.5;const w=first?r[0]:r[3];
+  const o1=r[0]+'  '+r[1],o2=r[3]+'  '+r[4];
+  return mc('pron','Ascultă','Ce cuvânt auzi?',[o1,o2],first?o1:o2,{say:w,sayRate:.8,twoCol:true,expl:r[0]+' '+r[1]+' = '+r[2]+' · '+r[3]+' '+r[4]+' = '+r[5]+'. Diferența: '+r[6]});
+});
+const NUC=/[aeiouyɛɪɔʊøœʏəɐɑɒæɨɯʌɜãõẽĩũ]+ː?̯?|[lmn]̩/g;
+const ORD=['prima','a doua','a treia','a patra'];
+QG.register('pron_stress2',function(L){
+  const P=near(L,'words',20).concat(near('B1','words',20)).filter(function(w){return w.ipa&&w.ipa.indexOf('ˈ')>=0&&!/\s/.test(w.en.replace(/^(der|die|das|el|la|los|las|le|les|il|lo|gli|o|a|os|as)\s+/i,''))});
+  for(let t=0;t<60&&P.length;t++){
+    const w=pick(P);const i=ipaOf(w);const p=i.indexOf('ˈ');if(p<0)continue;
+    const clean=i.replace(/[ˌ.]/g,'');const pp=clean.indexOf('ˈ');
+    const n=(clean.replace('ˈ','').match(NUC)||[]).length;if(n<2||n>4)continue;
+    const k=(clean.slice(0,pp).match(NUC)||[]).length;if(k>=n)continue;
+    const opts=ORD.slice(0,n).map(function(x){return 'silaba '+x});
+    return mc('pron','Accent','Care silabă este accentuată în „'+w.en+'”?',opts,'silaba '+ORD[k],{say:w.en,expl:w.en+' /'+i+'/: accentul (ˈ) stă pe '+ORD[k]+' silabă.'});
+  }
+  return null;
+});
+const GQ=[
+ ['Cum se pronunță „ch” în „ich” (după e, i, ä, ö, ü)?','/ç/',['/x/','/ʃ/','/k/'],'După vocale anterioare, ch = /ç/ (un „h” șuierat).'],
+ ['Cum se pronunță „ch” în „Buch” (după a, o, u, au)?','/x/',['/ç/','/ʃ/','/k/'],'După vocale posterioare, ch = /x/, ca „h” din „hoț”, mai aspru.'],
+ ['Cum se pronunță „sch” în „Schule”?','/ʃ/',['/sk/','/s/','/tʃ/'],'sch = /ʃ/, ca „ș” din română.'],
+ ['Cum se pronunță „z” în „Zeit”?','/t͡s/',['/z/','/s/','/ʃ/'],'z = /t͡s/, ca „ț” din „țară”.'],
+ ['Cum se pronunță „w” în „Wasser”?','/v/',['/w/','/f/','/b/'],'w = /v/, ca „v” din „vară”.'],
+ ['Cum se pronunță „v” în „Vater”?','/f/',['/v/','/w/','/b/'],'v = /f/ în cuvintele germane (Vater, viel).'],
+ ['Cum se pronunță „s” înaintea unei vocale, în „Sonne”?','/z/',['/s/','/ʃ/','/t͡s/'],'s + vocală = /z/ sonor, ca „z” din „zi”.'],
+ ['Cum se pronunță „ß” în „Straße”?','/s/',['/z/','/ʃ/','/t͡s/'],'ß = /s/ (consoană surdă, lungă).'],
+ ['Cum se pronunță „st-” la început de cuvânt, în „Stein”?','/ʃt/',['/st/','/ʃd/','/sd/'],'La început de cuvânt st = /ʃt/, sp = /ʃp/.'],
+ ['Cum se pronunță „sp-” la început de cuvânt, în „Sport”?','/ʃp/',['/sp/','/ʃb/','/zp/'],'sp = /ʃp/ la început de cuvânt.'],
+ ['Cum se pronunță „j” în „ja”?','/j/',['/dʒ/','/ʒ/','/g/'],'j = /j/, ca „i” din „iar”.'],
+ ['Cum se pronunță „ei” în „nein”?','/aɪ̯/',['/eɪ̯/','/iː/','/eː/'],'ei = /aɪ̯/, ca „ai” din „hai”.'],
+ ['Cum se pronunță „ie” în „Liebe”?','/iː/',['/aɪ̯/','/iə/','/ɪ/'],'ie = /iː/ lung.'],
+ ['Cum se pronunță „eu” în „heute”?','/ɔɪ̯/',['/aɪ̯/','/juː/','/eː/'],'eu și äu = /ɔɪ̯/, ca „oi” din „boi”.'],
+ ['Cum se pronunță „ü” în „Tür”?','/yː/',['/uː/','/iː/','/oː/'],'ü = /yː/: pronunți „i” cu buzele rotunjite.'],
+ ['Cum se pronunță „ö” în „schön”?','/øː/',['/oː/','/eː/','/uː/'],'ö = /øː/: pronunți „e” cu buzele rotunjite.'],
+ ['Cum se pronunță „-er” final în „Vater”?','/ɐ/',['/ɛʁ/','/eː/','/ɪʁ/'],'-er final se rostește /ɐ/, un „ă” deschis.'],
+ ['Cum se pronunță „pf” în „Pferd”?','/p͡f/',['/f/','/p/','/b/'],'pf = /p͡f/: p și f rostite împreună.'],
+ ['Cum se pronunță „qu” în „Quelle”?','/kv/',['/kw/','/k/','/kʃ/'],'qu = /kv/.'],
+ ['Cum se pronunță „ng” în „singen”?','/ŋ/',['/ŋg/','/n/','/nk/'],'ng = /ŋ/, un singur sunet nazal.'],
+ ['Cum se pronunță „tsch” în „Deutsch”?','/tʃ/',['/ʃ/','/ts/','/k/'],'tsch = /tʃ/, ca „ce” din română.'],
+ ['Cum se pronunță „d” final în „Hund”?','/t/',['/d/','/ð/','/θ/'],'Auslautverhärtung: b, d, g finale devin p, t, k.'],
+ ['Cum se pronunță „ig” final în „wichtig”?','/ɪç/',['/ɪk/','/ɪg/','/ɪx/'],'-ig final = /ɪç/.']
+];
+QG.register('c_de',function(){
+  if(TL!=='de')return null;const r=pick(GQ);
+  return mc('pron','Română ↔ germană',r[0],[r[1]].concat(r[2]),r[1],{expl:r[3]});
+});
+/* ce întrebări folosește fiecare domeniu în limba învățată */
+try{
+  const K=QG.KIND;
+  K.pron=TL==='de'?['pron_sound2','pron_minpair2','pron_stress2','c_de','pron_sound2','c_de']:TL==='zh'?['pron_sound2']:['pron_sound2','pron_stress2','pron_sound2'];
+  if(TL==='zh')K.write=['spell_pick'];
+  K.gram=GR.length?['gram_mc','gram_cloze','gram_cloze']:['gram_mc'];
+}catch(e){}
+/* ---------- 4) chat: răspunsuri în limba învățată ---------- */
+const LV=['A1','A2','B1','B2','C1','C2'];
+function nz(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function lvlOf(t){const m=t.match(/\b(a1|a2|b1|b2|c1|c2)\b/);return m?m[1].toUpperCase():(typeof curLevel==='function'?curLevel():'A1')}
+const STOP=/^(lectie|lectii|despre|explica|explicati|vreau|invata|invatam|genereaza|creeaza|gramatica|gramatic|pentru|unei|unui|niste|cum|care|este|sunt|fa-mi|mie|imi|fie|noua|nou|alta|inca|una|exercitii|regula|reguli|nivel)$/;
+function findLessons(t,cat,lvl,n){
+  const ws=t.split(/[^a-z0-9]+/).filter(function(w){return w.length>=4&&!STOP.test(w)&&!/^[abc][12]$/.test(w)});
+  let a=LESSONS.filter(function(l){return !l.gen&&(!cat||l.cat===cat)});
+  if(ws.length){const hit=a.filter(function(l){const nt=nz(l.title);return ws.some(function(w){return nt.indexOf(w)>=0})});if(hit.length)return shuf(hit).slice(0,n)}
+  if(ws.length&&cat)return [];
+  return shuf(a.filter(function(l){return l.lvl===lvl})).slice(0,n);
+}
+function openBtns(ls){return ls.map(function(l){return cbtn('▶ '+l.title,'open',{id:l.id})})}
+function lessonReply(t,lvl,raw){
+  const ws=t.split(/[^a-z0-9]+/).filter(function(w){return w.length>=4&&!STOP.test(w)&&!/^[abc][12]$/.test(w)});
+  if(ws.length){const ls=findLessons(t,null,lvl,5);if(ls.length)return B('📚 Am găsit lecții despre această temă în '+LNm+':',openBtns(ls).concat([cbtn('🔁 Altă lecție nouă','qc',{t:'generează o lecție nouă '+lvl})]))}
+  const th=(typeof AUTO_THEMES!=='undefined'&&AUTO_THEMES.length)?AUTO_THEMES[Math.floor(Math.random()*AUTO_THEMES.length)]:'';
+  let les;try{les=autoLocal(lvl,th)}catch(e){les=null}
+  if(!les||!les.sents||!les.sents.length)return B('Nu am putut genera acum o lecție. Încearcă din meniul Lecții.',[cbtn('📚 Lecții','tab',{v:'lessons'})]);
+  les.auto=false;les.title='Citire în fraze – '+lvl+' · nr. '+(Math.floor(Math.random()*900)+100);
+  try{saveGen(les)}catch(e){}
+  return B('Am generat o lecție nouă: **'+les.title+'** (nivel '+lvl+', salvată automat în Lecții → '+lvl+'), cu '+les.words.length+' cuvinte, IPA, propoziții și quiz.\nPoți cere alt nivel scriind, de exemplu, „lecție despre călătorii B2”.',[cbtn('▶ Începe lecția','open',{id:les.id}),cbtn('🔁 Încă una','qc',{t:'generează o lecție nouă '+lvl})]);
+}
+function gramReplyL(t,lvl){
+  const ws=t.split(/[^a-z0-9]+/).filter(function(w){return w.length>=4&&!STOP.test(w)&&!/^[abc][12]$/.test(w)});
+  const ls=findLessons(t,'Gramatică',lvl,5);
+  if(!ls.length)return B('🧩 **Gramatică – '+LNm+'**\nNu am găsit o lecție cu acest titlu. Deschide lista de lecții sau scrie, de exemplu, „gramatică '+lvl+'”.',[cbtn('📚 Lecții','tab',{v:'lessons'})]);
+  return B('🧩 **Gramatică – '+LNm+'**'+(ws.length?'':' (nivel '+lvl+')')+'\nAlege o lecție cu explicație, exemple și quiz:',openBtns(ls).concat([cbtn('🔁 Alte lecții','qc',{t:'explică gramatica '+lvl})]));
+}
+const PRTXT={
+ de:'🗣️ **Pronunția germană – ce contează cel mai mult**\n1) **ch**: după e, i, ä, ö, ü = /ç/ ([[ich]]); după a, o, u, au = /x/ ([[Buch]]).\n2) **ü, ö**: buze rotunjite – [[Tür]], [[schön]].\n3) **r** uvular /ʁ/, iar la final vocalizat: [[Lehrer]].\n4) **sch, sp-, st-** = /ʃ/, /ʃp/, /ʃt/: [[Schule]], [[sprechen]], [[Stein]].\n5) **z** = /t͡s/, **w** = /v/, **v** = /f/, **s** înaintea vocalei = /z/.\n6) **Vocale lungi și scurte** schimbă sensul: [[Staat]] ≠ [[Stadt]].\n7) **Auslautverhärtung**: b, d, g finale = p, t, k: [[Hund]].',
+ fr:'🗣️ **Pronunția franceză – esențialul**\n1) **r** uvular, din gât: [[rue]].\n2) **Vocale nazale**: [[bon]], [[vin]], [[blanc]].\n3) **u** /y/ ≠ **ou** /u/: [[tu]] ≠ [[tout]].\n4) **Litere mute** la final: [[petit]], [[parlent]].\n5) **Liaison** și **enchaînement**: [[les amis]].',
+ es:'🗣️ **Pronunția spaniolă – esențialul**\n1) Cinci vocale pure: a, e, i, o, u.\n2) **rr** vibrat: [[perro]]; **j** = /x/: [[jamón]]; **ll** ≈ /ʝ/: [[calle]].\n3) **b/v** se pronunță la fel: [[vaca]], [[bien]].\n4) **ñ** = /ɲ/: [[español]].\n5) Accentul: se respectă tilda (´): [[teléfono]].',
+ it:'🗣️ **Pronunția italiană – esențialul**\n1) **gli** /ʎ/: [[famiglia]]; **gn** /ɲ/: [[gnocchi]].\n2) **c/g** înaintea lui e, i: [[cena]], [[gelato]]; **ch/gh**: [[che]], [[ghiaccio]].\n3) **Consoane duble** se prelungesc: [[pizza]], [[nonno]].\n4) **sc** + e/i = /ʃ/: [[sciare]].',
+ pt:'🗣️ **Pronunția portugheză – esențialul**\n1) **Vocale nazale**: [[mão]], [[bom]].\n2) **lh** /ʎ/: [[filho]]; **nh** /ɲ/: [[ninho]].\n3) **x**, **ch** = /ʃ/: [[caixa]], [[chave]].\n4) **r** inițial = /ʁ/: [[rua]].\n5) Vocalele neaccentuate se reduc.',
+ zh:'🗣️ **Pronunția chineză – esențialul**\n1) **4 tonuri** + ton neutru: mā má mǎ mà.\n2) **Consoane aspirate** față de neaspirate: p/b, t/d, k/g.\n3) **zh, ch, sh** (retroflexe) față de **z, c, s**; **j, q, x** înaintea lui i, ü.\n4) Citește **pinyin**-ul cu 🔊, apoi repetă cu 🐢.',
+ ru:'🗣️ **Pronunția rusă – esențialul**\n1) **ы** /ɨ/ ≠ **и** /i/: [[мы]], [[ты]].\n2) **ш** /ʂ/, **ж** /ʐ/ sunt întotdeauna dure, **щ** /ɕː/ și **ч** /tɕ/ sunt moi.\n3) **Vocalele neaccentuate se reduc**: «молоко» /məlɐˈko/.\n4) Consoanele pot fi **dure sau moi** (palatalizate): мат ≠ мать.\n5) **Accentul** cade liber și nu se scrie; învață-l cu fiecare cuvânt.',
+ tr:'🗣️ **Pronunția turcă – esențialul**\n1) **ı** /ɯ/ ≠ **i** /i/: [[kız]], [[kim]].\n2) **ö**, **ü**: buze rotunjite.\n3) **ğ** lungește vocala dinainte.\n4) **c** = /dʒ/, **ç** = /tʃ/, **ş** = /ʃ/.\n5) **Armonia vocalică** alege terminațiile.'
+};
+function pronReplyL(){
+  const t=PRTXT[TL]||'🗣️ **Pronunție**\nAscultă și repetă cu 🔊 și 🐢, apoi verifică în Fonetică.';
+  const w=(t.match(/\[\[(.+?)\]\]/)||[])[1]||'';
+  const acts=[];if(w)acts.push(cbtn('🔊 '+w,'say',{t:w}),cbtn('🐢 Rar','say',{t:w,slow:'1'}));
+  acts.push(cbtn('🔤 Fonetică','tab',{v:'phon'}),clink('🎬 Video pronunție',yt(LNm+' pronunție')));
+  return B(t,acts);
+}
+function videoReplyL(lvl){
+  const L=VID[TL]||[];
+  return B('🎬 Video-uri și site-uri recomandate pentru '+LNm+' (nivel **'+lvl+'**):\n'+L.slice(0,5).map(function(r){return '• **'+r[1]+'** – '+r[2]}).join('\n')+'\nSe deschid în browser și necesită internet.',L.slice(0,5).map(function(r){return clink('▶ '+r[1],r[3])}));
+}
+function tipsReplyL(){
+  const art=TL==='de'?'3) Învață substantivele **împreună cu articolul**: der Tisch, die Lampe, das Buch.\n':TL==='fr'||TL==='es'||TL==='it'||TL==='pt'?'3) Învață substantivele **împreună cu articolul** și genul lor.\n':TL==='zh'?'3) Învață **tonurile** odată cu fiecare cuvânt, nu separat.\n':TL==='ru'?'3) Învață **accentul** odată cu fiecare cuvânt – în rusă el nu se scrie.\n':'3) Învață **fraze întregi**, nu cuvinte izolate.\n';
+  return B('🧠 **Cum înveți eficient '+LNm+'**\n1) **15–20 de minute zilnic** bat 2 ore o dată pe săptămână. Păstrează-ți seria 🔥.\n2) **Ascultă și repetă** cu 🔊 și 🐢, apoi înregistrează-te cu 🎤.\n'+art+'4) Recitește lecțiile terminate după 2–3 zile (repetiție spațiată).\n5) Urmărește **video-uri cu subtitrări** în '+LNm+' (vezi 🎬 Video).\n6) Nu-ți fie frică de greșeli: sunt dovada că încerci.',[cbtn('📘 Lecție nouă','qc',{t:'generează o lecție nouă'}),cbtn('🎬 Video','qc',{t:'recomandă un video'})]);
+}
+function helpReplyL(){
+  return B('🤖 Pot să:\n• **Generez lecții** („lecție nouă B1”)\n• **Găsesc lecții** după temă („lecție despre mâncare”)\n• **Recomand lecții de gramatică** („gramatică A2”)\n• **Sfaturi de pronunție** și transcriere IPA („cum se pronunță …”)\n• **Recomand video** în '+LNm+'\n• Îți arăt **progresul** și îți dau **sfaturi de învățare**\nPentru conversație în '+LNm+', apasă 👩‍🏫 Mara.',[cbtn('📘 Lecție nouă','qc',{t:'generează o lecție nouă'}),cbtn('👩‍🏫 Mara','avpopen',{})]);
+}
+/* „cum se pronunță …” în limba învățată */
+try{phChat=function(raw){
+  const m=String(raw).trim().match(/^(?:cum\s+se\s+pronun[țtţ]ă|cum\s+pronun[țtţ]|cum\s+se\s+cite[sșş]te|pronun[țtţ]ia(?:\s+cuvântului|\s+lui)?|pronun[țtţ]ie|transcrie(?:re)?(?:\s+fonetic[ăa])?(?:\s+pentru)?|transcrie-mi|ipa(?:\s+pentru)?)\s+(.+?)[?!.]*$/i);
+  if(!m)return null;const q=m[1].replace(/^[„"“]|[”"“]$/g,'').trim();if(!q||q.length<3||q.length>60)return null;
+  let ip='';try{ip=window.DEIPA?window.DEIPA.sent(q):''}catch(e){}
+  if(!ip)return null;let ro='';try{ro=window.ROTR(q).t}catch(e){}
+  return B('🗣️ **[['+q+']]**'+(ro?' – '+ro:'')+'\n'+ip,[cbtn('🔊 Ascultă','say',{t:q}),cbtn('🐢 Rar','say',{t:q,slow:'1'}),cbtn('🔎 Detalii în Fonetică','tab',{v:'phon'})]);
+}}catch(e){}
+try{
+  const _reply=reply;
+  reply=function(raw){
+    const t=nrm(raw),words=t.split(' ');const lvl=lvlOf(t);
+    if(/^(salut|buna|hello|hi|hey|servus|neata|hei)\b/.test(t)&&words.length<=4)return _reply(raw);
+    if(/(multumesc|mersi|thanks|thank you)/.test(t))return _reply(raw);
+    const pc=phChat(raw);if(pc)return pc;
+    if(/(genereaza|creeaza|fa-mi o|fa-mi un|lectie noua|lectii noi|lectie despre|lectii despre|exercitii despre|vreau o lectie|vreau sa invat|invata-ma)/.test(t))return lessonReply(t,lvl,raw);
+    if(/(gramatic|conjug|declin|articol|explica)/.test(t))return gramReplyL(t,lvl);
+    if(/(pronunt|sunet|rostire|accent|fonetic)/.test(t))return pronReplyL();
+    if(/(video|youtube|podcast|film|serial|canal|clip)/.test(t))return videoReplyL(lvl);
+    if(/(sfat|cum sa invat|motivatie|memor|invatare eficienta|metoda)/.test(t))return tipsReplyL();
+    if(/(ajutor|help|ce poti|ce stii|cum functionezi)/.test(t))return helpReplyL();
+    if(/(progres|statistic|cate lectii|cum stau|streak)/.test(t)||/(nivel|test de nivel|ce nivel|cefr)/.test(t))return _reply(raw);
+    if(/(ce inseamna|cum se spune|cum se zice|traduce|traducere|translate|cum spun)/.test(t)){const r=_reply(raw);if(!/Nu am „/.test(r))return r}
+    try{return window.__deReply(raw)}catch(e){return _reply(raw)}
+  };
+}catch(e){}
+/* ---------- 5) casetă „Sfat” cu sugestii din Chat: fără chip-uri în engleză ---------- */
+})();
+
+</script>
 </body>
 </html>
+
